@@ -1,12 +1,24 @@
-export interface Entry {
+interface BaseEntry {
   target: HTMLHeadingElement;
+}
+
+interface IntersectingEntry extends BaseEntry {
+  isIntersecting: true;
+  intersectionRatio: number;
   topOutOfViewRatio: number;
   bottomOutOfViewRatio: number;
-  intersectionRatio: number;
-  isIntersecting: boolean;
   isTop: boolean;
   isBottom: boolean;
 }
+
+interface NonIntersectingEntry extends BaseEntry {
+  isIntersecting: false;
+  intersectionRatio: number;
+  isTop: false;
+  isBottom: false;
+}
+
+export type Entry = IntersectingEntry | NonIntersectingEntry;
 
 interface Inputs {
   headings: NodeListOf<HTMLHeadingElement> | HTMLHeadingElement[];
@@ -83,7 +95,7 @@ export function implicitSectionsObserver(
         wasInsideContent = false;
       }
     } else {
-      const intersectingEntries: Entry[] = [];
+      const intersectingEntries: IntersectingEntry[] = [];
 
       const isDownScroll = scrollDiff >= 0;
       const startIndex = isDownScroll
@@ -132,7 +144,7 @@ export function implicitSectionsObserver(
             else previousBottomHeadingIndex = i;
           }
 
-          const intersectingEntry: Entry = {
+          const intersectingEntry: IntersectingEntry = {
             target: curH,
             intersectionRatio:
               (Math.min(sectionBottom, viewportBottom) -
@@ -173,7 +185,7 @@ export function implicitSectionsObserver(
       intersectingEntries[0]!.isTop = true;
       intersectingEntries.at(-1)!.isBottom = true;
 
-      const allEntries = intersectingEntries.slice(0);
+      const allEntries: Entry[] = intersectingEntries.slice(0);
 
       previousIntersectingEntries.forEach((prevEntry) => {
         if (
@@ -265,13 +277,13 @@ export function implicitSectionsObserver(
     return arr;
   }
 
-  function justOutOfViewEntry(target: HTMLHeadingElement): Entry {
+  function justOutOfViewEntry(
+    target: HTMLHeadingElement,
+  ): NonIntersectingEntry {
     return {
       target,
       isIntersecting: false,
       intersectionRatio: 0,
-      topOutOfViewRatio: 0,
-      bottomOutOfViewRatio: 0,
       isTop: false,
       isBottom: false,
     };
