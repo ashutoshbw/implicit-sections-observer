@@ -3,6 +3,8 @@ export interface Entry {
   topNotIntersectingRatio?: number;
   intersectionRatio: number;
   isIntersecting: boolean;
+  isTop?: boolean;
+  isBottom?: boolean;
 }
 
 interface Inputs {
@@ -14,18 +16,10 @@ interface Inputs {
 
 export interface ObservationData {
   entries: Entry[];
-  topIntersectingEntry?: Required<Entry>;
-  bottomIntersectingEntry?: Omit<Entry, 'topNotIntersectingRatio'>;
   scrollTop: number;
   scrollDiff: number;
   timestamp: number;
   timeDiff: number;
-}
-
-export interface ForseenObservationData {
-  entries: Entry[];
-  topIntersectingEntry: Required<Entry>;
-  bottomIntersectingEntry?: Omit<Entry, 'topNotIntersectingRatio'>;
 }
 
 export function implicitSectionsObserver(
@@ -170,6 +164,9 @@ export function implicitSectionsObserver(
         intersectingEntries[0]!.topNotIntersectingRatio = 0;
       }
 
+      intersectingEntries[0]!.isTop = true;
+      intersectingEntries.at(-1)!.isBottom = true;
+
       const allEntries = intersectingEntries.slice(0);
 
       previousIntersectingEntries.forEach((prevEntry) => {
@@ -183,12 +180,6 @@ export function implicitSectionsObserver(
       });
 
       observationData.entries = allEntries;
-      observationData.topIntersectingEntry =
-        intersectingEntries[0] as Required<Entry>;
-
-      if (intersectingEntries.length > 1) {
-        observationData.bottomIntersectingEntry = intersectingEntries.at(-1);
-      }
 
       if (allowDrawing) cb(observationData);
       previousIntersectingEntries = intersectingEntries;
