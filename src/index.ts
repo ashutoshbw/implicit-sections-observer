@@ -1,10 +1,11 @@
 export interface Entry {
   target: HTMLHeadingElement;
-  topNotIntersectingRatio?: number;
+  topOutOfViewRatio: number;
+  bottomOutOfViewRatio: number;
   intersectionRatio: number;
   isIntersecting: boolean;
-  isTop?: boolean;
-  isBottom?: boolean;
+  isTop: boolean;
+  isBottom: boolean;
 }
 
 interface Inputs {
@@ -138,11 +139,20 @@ export function implicitSectionsObserver(
                 Math.max(sectionTop, viewportTop)) /
               sectionHeight, // i.e. (intersection bottom - intersection top) / section height
             isIntersecting: true,
+            topOutOfViewRatio: 0,
+            bottomOutOfViewRatio: 0,
+            isTop: false,
+            isBottom: false,
           };
 
           if (sectionTop < viewportTop) {
-            intersectingEntry.topNotIntersectingRatio =
+            intersectingEntry.topOutOfViewRatio =
               (viewportTop - sectionTop) / sectionHeight;
+          }
+
+          if (sectionBottom > viewportBottom) {
+            intersectingEntry.bottomOutOfViewRatio =
+              (sectionBottom - viewportBottom) / sectionHeight;
           }
 
           ambiPush(intersectingEntries, intersectingEntry, isDownScroll);
@@ -158,10 +168,6 @@ export function implicitSectionsObserver(
             break;
           }
         }
-      }
-
-      if (intersectingEntries[0]!.topNotIntersectingRatio === undefined) {
-        intersectingEntries[0]!.topNotIntersectingRatio = 0;
       }
 
       intersectingEntries[0]!.isTop = true;
@@ -262,8 +268,12 @@ export function implicitSectionsObserver(
   function justOutOfViewEntry(target: HTMLHeadingElement): Entry {
     return {
       target,
-      intersectionRatio: 0,
       isIntersecting: false,
+      intersectionRatio: 0,
+      topOutOfViewRatio: 0,
+      bottomOutOfViewRatio: 0,
+      isTop: false,
+      isBottom: false,
     };
   }
 
