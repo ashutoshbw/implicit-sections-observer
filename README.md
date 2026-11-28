@@ -1,11 +1,34 @@
 # Implicit Sections Observer
 
-`implicit-sections-observer` infers sections from your headings and continuously reports how those sections intersect with the viewport on scroll change or page resize. I made it for precisely highlighting table of contents. But with its observation data you are free to do anything you want, not just highlighting a table of contents.
+`implicit-sections-observer` infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or the page resizes.
 
-It has two superpowers:
+I built it to precisely highlight a table of contents (a.k.a. scrollspy), but the observation data is yours to use however you like.
 
-- **Implicit sections**: Implicit sections are sections that do not explicitly exist but are understood by its algorithm, just as you understand what a section of this page is without looking for some kind of wrapper element around each section. You are no longer forced to wrap those in `<section>` elements.
-- **Seamless intersection data**: You receive continuous intersection information not only when an implicit section enters or leaves the viewport, but on every scroll or page resize while it is partially visible.
+It's framework-agnostic: anywhere you can use the browser's native Intersection Observer API, you can use this too.
+
+<details>
+  <summary>Why not use the native Intersection Observer API or modern CSS?</summary>
+
+By "implicit sections", I mean the imaginary wrappers you subconsciously draw around content in your head when reading an article. Those wrappers don't exist in HTML, so the native Intersection Observer API can't observe them, and CSS can't target them either. This library looks at the positions of the headings to make sense of these implicit sections, much like you do in your head.
+</details>
+
+<details>
+  <summary>Why not wrap sections in explicit `<section>` elements?</summary>
+
+You can, but it's often painful. You'd most likely need extra tooling to transform your content, and that tooling is usually experimental or doesn't exist yet.
+</details>
+
+<details>
+  <summary>How does it work?</summary>
+
+- It listens to the `scroll` event to track the user's position.
+- It uses `ResizeObserver` to detect page resizes.
+- It also listens to the `resize` event of the visual viewport (`window.visualViewport`).
+- On each scroll, instead of looping over every heading, it checks only the minimum number of headings needed, which keeps it fast.
+
+It is open source. Check the [source code on Github](https://github.com/ashutoshbw/implicit-sections-observer/blob/main/src/index.ts) for details.
+
+</details>
 
 ## Installation
 
@@ -19,28 +42,31 @@ yarn add implicit-sections-observer
 
 ## Quick start
 
-Suppose you have content living directly in `<body>`:
+Suppose your awesome article's HTML structure looks like this:
 
 ```html
-<body>
-  <h1>H1 Heading</h1>
+<article>
+  <h2>What is fire?</h2>
   <p>…</p>
-  <h2>H2 Heading</h2>
+  <h2>How firefly glows?</h2>
   <p>…</p>
   <!-- and so on -->
-</body>
+</article>
 ```
+
+You can use the following JS to log the observation data on the browser console.
 
 ```js
 import { implicitSectionsObserver } from 'implicit-sections-observer';
 
 const observer = implicitSectionsObserver(
   {
-    // grab the headings to infer the implicit sections
-    headings: document.querySelectorAll(':is(h1,h2,h3,h4,h5,h6)'),
+    // Grab the headings within the `<article>` to infer the implicit sections
+    headings: document.querySelectorAll('article :is(h1, h2, h3, h4, h5, h6)'),
+    contentContainer: document.querySelector('article'), // needed for correct last-section height
   },
   (data) => {
-    // You get the observation data here
+    // The callback
     console.log(data);
   },
 );
@@ -52,22 +78,7 @@ observer.start();
 // observer.stop();
 ```
 
-If your content lives inside an `<article>` (or any other container):
-
-```js
-const observer = implicitSectionsObserver(
-  {
-    // this time grab the headings within the `<article>` to infer the implicit sections
-    headings: document.querySelectorAll('article :is(h1, h2, h3, h4, h5, h6)'),
-    contentContainer: document.querySelector('article'), // needed for correct last-section height
-  },
-  (data) => {
-    console.log(data);
-  },
-);
-```
-
-`contentContainer` defaults to `document.body`. Passing the actual content container ensures the final implicit section gets the correct height.
+`contentContainer` defaults to `document.body`. Passing the actual content container ensures the last implicit section gets the correct height.
 
 > **Limitation:** Nested scroll containers are not supported. The library is designed for the common case of page-level scrolling.
 
@@ -75,7 +86,7 @@ const observer = implicitSectionsObserver(
 
 ### Inputs
 
-The first parameter of `implicitSectionObserver` function expects an object argument of following shape:
+The first parameter of `implicitSectionsObserver` function expects an object argument of following shape:
 
 ```ts
 interface Inputs {
@@ -96,7 +107,7 @@ interface Inputs {
 
 ### Callback data
 
-Every time the scroll position changes (or on the initial observation) the callback receives an object with this shape:
+On the initial observation or on scroll changes or when the page resizes the callback is called with an object having roughly of the following shape:
 
 ```ts
 interface ObservationData {
@@ -112,27 +123,14 @@ interface ObservationData {
     // Whether the section intersects the (possibly margin-adjusted) viewport
     isIntersecting: boolean;
 
-    // Only present on the first intersecting entry.
-    // Fraction of the top of that section that is currently above the viewport.
-    // e.g. `0.5` means the top half is scrolled out of view.
-    topNotIntersectingRatio?: number;
+    // Fraction of this section height that is currently above the viewport.
+    // e.g. `0.5` means the top half is out of view (possibly margin-adjusted).
+    topOutOfViewRatio: number;
+
+    // Fraction of this section height that is currently below the viewport.
+    // e.g. `0.5` means the bottom half is out of view (possibly margin-adjusted).
+    bottomOutOfViewRatio: number;
   }>;
-
-  // Handy reference to the topmost intersecting entry
-  topIntersectingEntry?: {
-    target: HTMLHeadingElement;
-    intersectionRatio: number;
-    isIntersecting: boolean;
-    topNotIntersectingRatio: number;
-  };
-
-  // Handy reference to the bottommost intersecting entry.
-  // Absent when only one section is intersecting.
-  bottomIntersectingEntry?: {
-    target: HTMLHeadingElement;
-    intersectionRatio: number;
-    isIntersecting: boolean;
-  };
 
   // Current `scrollY`
   scrollTop: number;
