@@ -1,6 +1,6 @@
 # Implicit Sections Observer
 
-`implicit-sections-observer` is a tiny [(1.1kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
+This is a tiny [(1.1kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
 
 I built it to precisely highlight a table of contents, but the observation data is yours to use however you like.
 
