@@ -1,6 +1,6 @@
 {
   "name": "implicit-sections-observer",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0",
   "description": "A tiny tool to observe heading-inferred sections and track their viewport intersection on page scroll and resize.",
   "type": "module",
   "module": "./dist/index.js",
