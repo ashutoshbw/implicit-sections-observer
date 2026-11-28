@@ -21,8 +21,6 @@ You can, but it's often not easy. You'd most likely need extra tooling to transf
 - It also listens to the `resize` event of the visual viewport (`window.visualViewport`).
 - On each scroll, instead of looping over every heading, it checks only the minimum number of headings needed, which keeps it fast.
 
-It is open source. Check the [source code on Github](https://github.com/ashutoshbw/implicit-sections-observer) for further details. Please give it a star if you find it useful.
-
 ## Installation
 
 ```bash
