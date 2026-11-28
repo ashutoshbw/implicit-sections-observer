@@ -1,6 +1,6 @@
 # Implicit Sections Observer
 
-`implicit-sections-observer` infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or the page resizes.
+`implicit-sections-observer` is a tiny [(1.1kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
 
 I built it to precisely highlight a table of contents (a.k.a. scrollspy), but the observation data is yours to use however you like.
 
@@ -98,9 +98,11 @@ interface Inputs {
   contentContainer?: HTMLElement | null;
 
   // Extra space at the top of the viewport. Default: 0
+  // It allows you to make the tool behave as if the viewport starts keeping this space from the top of the actual viewport.
   marginTop?: number;
 
   // Extra space at the bottom of the viewport. Default: 0
+  // It allows you to make the tool behave as if the viewport starts keeping this space from the bottom of the actual viewport.
   marginBottom?: number;
 }
 ```
@@ -120,15 +122,15 @@ interface ObservationData {
     // How much of the section is currently visible
     intersectionRatio: number;
 
-    // Whether the section intersects the (possibly margin-adjusted) viewport
+    // Whether the section intersects the viewport
     isIntersecting: boolean;
 
     // Fraction of this section height that is currently above the viewport.
-    // e.g. `0.5` means the top half is out of view (possibly margin-adjusted).
+    // e.g. `0.5` means the top half of the section is out of view.
     topOutOfViewRatio: number;
 
     // Fraction of this section height that is currently below the viewport.
-    // e.g. `0.5` means the bottom half is out of view (possibly margin-adjusted).
+    // e.g. `0.5` means the bottom half of the section is out of view.
     bottomOutOfViewRatio: number;
   }>;
 
