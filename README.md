@@ -26,7 +26,7 @@ You can, but it's often painful. You'd most likely need extra tooling to transfo
 - It also listens to the `resize` event of the visual viewport (`window.visualViewport`).
 - On each scroll, instead of looping over every heading, it checks only the minimum number of headings needed, which keeps it fast.
 
-It is open source. Check the [source code on Github](https://github.com/ashutoshbw/implicit-sections-observer/blob/main/src/index.ts) for details.
+It is open source. Check the [source code on Github](https://github.com/ashutoshbw/implicit-sections-observer/blob/main/src/index.ts) for further details.
 
 </details>
 
