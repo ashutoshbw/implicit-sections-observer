@@ -9,7 +9,7 @@ It's framework-agnostic: anywhere you can use the browser's native Intersection 
 <details>
   <summary>Why not use the native Intersection Observer API or modern CSS?</summary>
 
-By "implicit sections", I mean the imaginary wrappers you subconsciously draw around content in your head when reading an article. Those wrappers don't exist in HTML, so the native Intersection Observer API can't observe them, and CSS can't target them either. This library looks at the positions of the headings to make sense of these implicit sections, much like you do in your head.
+By "implicit sections", I mean the imaginary wrappers you subconsciously draw around content in your head when reading an article. Those wrappers don't exist in HTML, so the native Intersection Observer API can't observe them, and CSS can't target them either. This tool looks at the positions of the headings to make sense of these implicit sections, much like you do in your head.
 </details>
 
 <details>
@@ -80,7 +80,7 @@ observer.start();
 
 `contentContainer` defaults to `document.body`. Passing the actual content container ensures the last implicit section gets the correct height.
 
-> **Limitation:** Nested scroll containers are not supported. The library is designed for the common case of page-level scrolling.
+> **Limitation:** Nested scroll containers are not supported. It is designed for the common case of page-level scrolling.
 
 ## API
 
@@ -146,7 +146,7 @@ interface ObservationData {
 }
 ```
 
-See the actual type definition file included with this library for stricter type definitions.
+See the actual type definition file included with this package for stricter type definitions.
 
 ### Methods
 
