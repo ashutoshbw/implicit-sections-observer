@@ -2,33 +2,26 @@
 
 `implicit-sections-observer` is a tiny [(1.1kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
 
-I built it to precisely highlight a table of contents (a.k.a. scrollspy), but the observation data is yours to use however you like.
+I built it to precisely highlight a table of contents, but the observation data is yours to use however you like.
 
 It's framework-agnostic: anywhere you can use the browser's native Intersection Observer API, you can use this too.
 
-<details>
-  <summary>Why not use the native Intersection Observer API or modern CSS?</summary>
+**Why not use the native Intersection Observer API or modern CSS?**
 
 By "implicit sections", I mean the imaginary wrappers you subconsciously draw around content in your head when reading an article. Those wrappers don't exist in HTML, so the native Intersection Observer API can't observe them, and CSS can't target them either. This tool looks at the positions of the headings to make sense of these implicit sections, much like you do in your head.
-</details>
 
-<details>
-  <summary>Why not wrap sections in explicit `<section>` elements?</summary>
+**Why not wrap sections in explicit <code>&lt;section&gt;</code> elements?**
 
-You can, but it's often painful. You'd most likely need extra tooling to transform your content, and that tooling is usually experimental or doesn't exist yet.
-</details>
+You can, but it's often not easy. You'd most likely need extra tooling to transform your content, and that tooling is usually experimental or doesn't exist yet.
 
-<details>
-  <summary>How does it work?</summary>
+**How does it work?**
 
 - It listens to the `scroll` event to track the user's position.
 - It uses `ResizeObserver` to detect page resizes.
 - It also listens to the `resize` event of the visual viewport (`window.visualViewport`).
 - On each scroll, instead of looping over every heading, it checks only the minimum number of headings needed, which keeps it fast.
 
-It is open source. Check the [source code on Github](https://github.com/ashutoshbw/implicit-sections-observer/blob/main/src/index.ts) for further details.
-
-</details>
+It is open source. Check the [source code on Github](https://github.com/ashutoshbw/implicit-sections-observer) for further details. Please give it a star if you find it useful.
 
 ## Installation
 
@@ -48,7 +41,7 @@ Suppose your awesome article's HTML structure looks like this:
 <article>
   <h2>What is fire?</h2>
   <p>…</p>
-  <h2>How firefly glows?</h2>
+  <h2>How do fireflies glow?</h2>
   <p>…</p>
   <!-- and so on -->
 </article>
