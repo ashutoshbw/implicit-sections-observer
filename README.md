@@ -2,24 +2,13 @@
 
 This is a tiny [(1.1kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
 
+> By an implicit section, I mean a chunk of content that spans from a heading to containing everything that follows until the next heading or until the end of content container when no more heading is found.
+
 I built it to precisely highlight a table of contents, but the observation data is yours to use however you like.
 
-It's framework-agnostic: anywhere you can use the browser's native Intersection Observer API, you can use this too.
+It's framework-agnostic. Anywhere you can use the browser's native Intersection Observer API, you can use this too. It's API is inspired by Intersection Observer. But it is a function instead of a class.
 
-**Why not use the native Intersection Observer API or modern CSS?**
-
-By "implicit sections", I mean the imaginary wrappers you subconsciously draw around content in your head when reading an article. Those wrappers don't exist in HTML, so the native Intersection Observer API can't observe them, and CSS can't target them either. This tool looks at the positions of the headings to make sense of these implicit sections, much like you do in your head.
-
-**Why not wrap sections in explicit <code>&lt;section&gt;</code> elements?**
-
-You can, but it's often not easy. You'd most likely need extra tooling to transform your content, and that tooling is usually experimental or doesn't exist yet.
-
-**How does it work?**
-
-- It listens to the `scroll` event to track the user's position.
-- It uses `ResizeObserver` to detect page resizes.
-- It also listens to the `resize` event of the visual viewport (`window.visualViewport`).
-- On each scroll, instead of looping over every heading, it checks only the minimum number of headings needed, which keeps it fast.
+> Note scroll event is its main observing mechanism. So it can't automatically detect if the content dimension changes dynamically. For such cases you it gives you the option to do a fresh calculation using the `refersh` method.
 
 ## Installation
 
