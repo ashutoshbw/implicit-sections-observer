@@ -45,7 +45,7 @@ Suppose your awesome article's HTML structure looks like this:
 </article>
 ```
 
-You can use the following JS to log the observation data on the browser console.
+You can use the following JS to log the observation data on your browser console.
 
 ```js
 import { implicitSectionsObserver } from 'implicit-sections-observer';
@@ -124,6 +124,9 @@ interface ObservationData {
     // e.g. `0.5` means the bottom half of the section is out of view.
     bottomOutOfViewRatio: number;
   }>;
+
+  // total number sections that intersected with the viewport
+  totalIntersecting: number;
 
   // Current `scrollY`
   scrollTop: number;

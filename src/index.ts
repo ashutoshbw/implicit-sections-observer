@@ -29,6 +29,7 @@ interface Inputs {
 
 export interface ObservationData {
   entries: Entry[];
+  totalIntersecting: number;
   scrollTop: number;
   scrollDiff: number;
   timestamp: number;
@@ -75,6 +76,7 @@ export function implicitSectionsObserver(
     const timeDiff = currentTime - lastMeasurementTime;
     const observationData: ObservationData = {
       entries: [],
+      totalIntersecting: 0,
       scrollTop: currentScrollTop,
       scrollDiff,
       timestamp: currentTime,
@@ -198,6 +200,7 @@ export function implicitSectionsObserver(
       });
 
       observationData.entries = allEntries;
+      observationData.totalIntersecting = intersectingEntries.length;
 
       if (allowDrawing) cb(observationData);
       previousIntersectingEntries = intersectingEntries;
