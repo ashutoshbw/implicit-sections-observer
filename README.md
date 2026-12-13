@@ -26,9 +26,9 @@ Suppose your awesome article's HTML structure looks like this:
 
 ```html
 <article>
-  <h2>What is fire?</h2>
+  <h2>Heading</h2>
   <p>…</p>
-  <h2>How do fireflies glow?</h2>
+  <h2>Another Heading</h2>
   <p>…</p>
   <!-- and so on -->
 </article>
