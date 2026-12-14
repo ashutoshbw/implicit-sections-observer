@@ -1,6 +1,6 @@
 # Implicit Sections Observer
 
-This is a tiny [(1.1kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
+This is a tiny [(1.2kB minified + gzipped)](https://bundlephobia.com/package/implicit-sections-observer) tool that infers sections from your page's headings and reports how each one intersects the viewport whenever the user scrolls or resizes the page.
 
 > By an implicit section, I mean a chunk of content that spans from a heading to containing everything that follows until the next heading or until the end of content container when no more heading is found.
 
